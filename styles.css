@@ -580,6 +580,19 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-insert__link[hidden] { display: none; }
 .admin-insert__link input { min-width: 0; }
 .admin-export-status { flex-basis: 100%; }
+.admin-live { display: flex; flex-direction: column; gap: 10px; }
+.admin-live .admin-share__status { margin: 0; }
+.admin-live .admin-share__status:empty { display: none; }
+.admin-live__setup {
+  display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; font-size: .88rem;
+  background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 10px;
+}
+.admin-live__setup[hidden] { display: none; }
+.admin-live__setup ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
+.admin-live__setup a { color: var(--indigo); text-decoration: underline; }
+.admin-live__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-live__row input { flex: 1 1 200px; min-width: 0; }
+.admin-live__forget { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .admin-hint { font-size: .78rem; color: var(--muted); margin: 0; line-height: 1.5; }
 
 .admin-share {

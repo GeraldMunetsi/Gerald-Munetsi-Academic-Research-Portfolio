@@ -15,7 +15,8 @@ hosts cleanly on **GitHub Pages**.
 ├── blog/
 │   ├── posts.js       # published post data — the source of truth
 │   ├── blog.js         # list/detail rendering + routing
-│   └── admin.js        # write/publish panel (loaded on demand only)
+│   ├── admin.js        # write/publish panel (loaded on demand only)
+│   └── live.js         # the panel's Live button: commits posts to this repo
 ├── styles.css         # design system + layout (warm, light, editorial)
 ├── script.js          # typewriter roles, scroll reveals, lightbox, nav
 ├── .nojekyll          # tells GitHub Pages to skip Jekyll processing
@@ -77,5 +78,9 @@ subpath (`/<repo>/`) or a root user site.
   different address (currently `germunetsi15@gmail.com` — swap as needed).
 - **Blog posts**: add entries directly to the `POSTS` array in `blog/posts.js`
   following the shape documented at the top of that file, then commit.
+- **Live button**: the editor's Live button commits published posts and their files
+  to `main` using a GitHub key (a fine-grained token for this repository only, with
+  Contents: read and write). The key is entered in the editor and stays in that
+  browser. Never commit it: this repo is public.
 - **Send-for-review email**: see the setup steps at the top of `blog/email-config.js`
   to enable real one-click sending (free account, no server needed).
