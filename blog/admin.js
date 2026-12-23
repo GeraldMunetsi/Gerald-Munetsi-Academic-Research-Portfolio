@@ -295,9 +295,19 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     }
     // Brackets, asterisks and backticks in an address would be read as formatting.
     const href = url.href.replace(/[()*`]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-    insertInBody(`[${cleanLabel(form.linkText.value) || url.hostname}](${href})`);
+    const link = `[${cleanLabel(form.linkText.value) || url.hostname}](${href})`;
+    const el = form.body;
+    const inSentence = el.selectionStart !== el.selectionEnd;
+    if (inSentence) {
+      insertInBody(link);
+    } else {
+      // On a line of its own the link is shown under the title. New ones go after earlier ones.
+      const earlier = el.value.match(/^(?:\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)(?:\n+|$))*/)[0].length;
+      el.setSelectionRange(earlier, earlier);
+      insertInBody(link, { ownLine: true });
+    }
     showLinkRow(false);
-    setInsertStatus("Link added.");
+    setInsertStatus(inSentence ? "Link added to the words you selected." : "Link added. It shows under the title.");
   }
   overlay.querySelector("#adminInsertLink").addEventListener("click", insertLink);
   linkRow.addEventListener("keydown", (e) => {

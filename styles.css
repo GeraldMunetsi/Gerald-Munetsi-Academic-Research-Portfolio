@@ -486,6 +486,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .post-detail__back--bottom { margin-top: 40px; margin-bottom: 0; }
 .post-detail__meta { font-family: var(--font-head); font-size: .8rem; color: var(--muted); letter-spacing: .04em; margin: 0 0 10px; }
 .post-detail h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--ink); letter-spacing: -.015em; }
+.post-detail__links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; }
+.post-detail__links a { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.post-detail__links a:hover { color: var(--gold-deep); }
 .post-detail__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
 .post-detail__body { margin-top: 30px; color: var(--ink-2); font-size: 1.05rem; }
 .post-detail__body p { margin: 0 0 20px; }

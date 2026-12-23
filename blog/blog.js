@@ -94,6 +94,27 @@ function splitCover(body) {
   return { cover: null, body };
 }
 
+// Links that stand alone (not in a sentence or a bullet) are shown under the
+// title and left out of the body.
+const LINK_LINE_RE = /^\[[^\]]+\]\(https?:\/\/[^\s)]+\)$/;
+function splitLinks(body) {
+  const lines = String(body || "").replace(/\r\n/g, "\n").split("\n").map((l) => l.trim());
+  const isLink = (l) => LINK_LINE_RE.test(l);
+  const isProse = (l) => !!l && !/^(# |## |- )/.test(l) && !IMAGE_LINE_RE.test(l) && !FILE_LINE_RE.test(l);
+  const links = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!isLink(lines[i])) continue;
+    let end = i;
+    while (end + 1 < lines.length && isLink(lines[end + 1])) end++;
+    // Next to a line of prose, the link is part of that paragraph.
+    if (!isProse(lines[i - 1]) && !isProse(lines[end + 1])) {
+      for (let j = i; j <= end; j++) { links.push(lines[j]); lines[j] = ""; }
+    }
+    i = end;
+  }
+  return { links, body: links.length ? lines.join("\n") : body };
+}
+
 /* ---------------- rendering ---------------- */
 function formatDate(d) {
   try { return new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
@@ -116,13 +137,15 @@ function postCardHTML(p) {
   </article>`;
 }
 function postDetailHTML(p) {
-  const { cover, body } = splitCover(p.body);
+  const { cover, body: withoutCover } = splitCover(p.body);
+  const { links, body } = splitLinks(withoutCover);
   return `
   <article class="post-detail reveal is-in">
     <a class="post-detail__back" href="#/">&larr; All posts</a>${cover ? `
     <div class="post-detail__cover">${figureHTML(cover.caption, cover.src)}</div>` : ""}
     <p class="post-detail__meta"><time datetime="${p.date}">${formatDate(p.date)}</time></p>
-    <h1>${escapeHtml(p.title)}</h1>
+    <h1>${escapeHtml(p.title)}</h1>${links.length ? `
+    <p class="post-detail__links">${links.map(inline).join("")}</p>` : ""}
     <div class="post-detail__tags">${tagsHTML(p.tags)}</div>
     <div class="post-detail__body">${renderMarkdownLite(body)}</div>
     <a class="post-detail__back post-detail__back--bottom" href="#/">&larr; All posts</a>
