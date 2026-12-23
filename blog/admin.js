@@ -3,6 +3,7 @@
 import { buildDocxBlob, buildZip } from "./docx.js";
 import { EMAILJS_CONFIG } from "./email-config.js";
 import { addUpload, getUpload, uploadNamesIn, IMAGE_ACCEPT, DOC_ACCEPT } from "./uploads.js";
+import { NEW_KEY_URL, REPO_NAME, KeyError, hasKey, saveKey, forgetKey, goLive, waitUntilLive, newestFirst, postsFileText } from "./live.js";
 
 export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender }) {
   if (document.getElementById("gmAdminModal")) return;
@@ -65,7 +66,27 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
             <button type="button" class="btn btn--ghost btn--sm" id="adminNew">New post</button>
             <button type="button" class="btn btn--ghost btn--sm" id="adminDelete">Delete</button>
             <button type="submit" class="btn btn--ghost btn--sm" data-mode="draft">Save draft</button>
-            <button type="submit" class="btn btn--primary btn--sm" data-mode="published">Publish</button>
+            <button type="submit" class="btn btn--ghost btn--sm" data-mode="published">Publish</button>
+            <button type="button" class="btn btn--primary btn--sm" id="adminLive">Live</button>
+          </div>
+          <div class="admin-live">
+            <p class="admin-share__status" id="adminLiveStatus" role="status"></p>
+            <p class="admin-hint">Publish shows the post on this browser only. Live puts it on your website for everyone, with any other posts marked published. Drafts stay private.
+              <button type="button" class="admin-live__forget" id="adminLiveForget" hidden>Remove the GitHub key from this browser</button></p>
+            <div class="admin-live__setup" id="adminLiveSetup" hidden>
+              <strong>Connect your website (one time)</strong>
+              <ol>
+                <li><a href="${NEW_KEY_URL}" target="_blank" rel="noopener">Open GitHub's key page</a> and sign in. Most of it is already filled in.</li>
+                <li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then pick <b>${REPO_NAME}</b>.</li>
+                <li>Click <b>Generate token</b> at the bottom, then copy the key. It starts with <code>github_pat_</code>.</li>
+                <li>Paste it here and click <b>Connect and go live</b>.</li>
+              </ol>
+              <div class="admin-live__row">
+                <input name="liveKey" type="password" autocomplete="off" aria-label="GitHub key" placeholder="github_pat_…" />
+                <button type="button" class="btn btn--primary btn--sm" id="adminLiveConnect">Connect and go live</button>
+              </div>
+              <p class="admin-hint">The key works like a password for your website. It is kept in this browser only. Don't share it, and don't do this on a shared computer.</p>
+            </div>
           </div>
 
           <div class="admin-share">
@@ -81,8 +102,8 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
         </form>
       </div>
       <div class="admin-panel__foot">
-        <span>Publishing here shows the post to you, on this browser, right away.</span>
-        <button type="button" class="btn btn--ghost btn--sm" id="adminExport">Download posts.js to make it live for everyone</button>
+        <span>Prefer to update the site by hand?</span>
+        <button type="button" class="btn btn--ghost btn--sm" id="adminExport">Download posts.js</button>
         <p class="admin-hint admin-export-status" id="adminExportStatus" role="status" hidden></p>
       </div>
     </div>`;
@@ -145,6 +166,7 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     form.excerpt.value = post.excerpt || "";
     form.body.value = post.body || "";
     setShareStatus("");
+    setLiveStatus("");
     renderList();
   }
 
@@ -153,6 +175,7 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     form.reset();
     form.date.value = new Date().toISOString().slice(0, 10);
     setShareStatus("");
+    setLiveStatus("");
     renderList();
   }
 
@@ -171,6 +194,12 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
   function setShareStatus(msg, isError = false) {
     shareStatus.textContent = msg;
     shareStatus.classList.toggle("is-error", isError);
+  }
+
+  function setLiveStatus(msg, isError = false) {
+    const el = overlay.querySelector("#adminLiveStatus");
+    el.textContent = msg;
+    el.classList.toggle("is-error", isError);
   }
 
   function downloadBlob(blob, filename) {
@@ -260,7 +289,9 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
       }
     }
     if (added.length) {
-      form.body.selectionStart = form.body.selectionEnd; // never overwrite selected text
+      // Go after the current line: never overwrite selected text, or land inside another file's caption.
+      const lineEnd = form.body.value.indexOf("\n", form.body.selectionEnd);
+      form.body.selectionStart = form.body.selectionEnd = lineEnd < 0 ? form.body.value.length : lineEnd;
       insertInBody(added.map((a) => a.text).join("\n\n"), { ownLine: true, label: added.length === 1 ? added[0].label : "" });
     }
     if (failed.length) setInsertStatus(`Not added. ${failed.join("; ")}.`, true);
@@ -336,11 +367,9 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     rerender();
   });
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const mode = (e.submitter && e.submitter.getAttribute("data-mode")) || "draft";
+  function savePost(mode) {
     const title = form.title.value.trim();
-    if (!title) return;
+    if (!title) return false;
     const local = getLocalPosts();
     const slug = editingSlug || uniqueSlug(slugify(title), null);
     const post = {
@@ -357,9 +386,77 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     saveLocalPosts(local);
     editingSlug = slug;
     setShareStatus("");
+    setLiveStatus("");
     renderList();
     rerender();
+    return true;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    savePost((e.submitter && e.submitter.getAttribute("data-mode")) || "draft");
   });
+
+  /* ---------------- live ---------------- */
+  const liveBtn = overlay.querySelector("#adminLive");
+  const connectBtn = overlay.querySelector("#adminLiveConnect");
+  const liveSetup = overlay.querySelector("#adminLiveSetup");
+  const forgetBtn = overlay.querySelector("#adminLiveForget");
+  let liveRun = 0; // a newer click, or closing the editor, ends the wait of an older one
+
+  function showLiveSetup(show) {
+    liveSetup.hidden = !show;
+    forgetBtn.hidden = !hasKey();
+    if (show) form.liveKey.focus();
+  }
+
+  async function sendLive() {
+    // With nothing typed, Live sends the posts that are already published.
+    const blank = !editingSlug && !form.title.value.trim() && !form.excerpt.value.trim() && !form.body.value.trim();
+    if (!blank && (!form.reportValidity() || !savePost("published"))) return;
+    const published = getLocalPosts().filter((p) => p.status === "published");
+    if (!published.length) { setLiveStatus("There are no published posts to put live yet.", true); return; }
+    if (!hasKey()) { showLiveSetup(true); return; }
+
+    const run = ++liveRun;
+    const say = (msg, isError) => { if (run === liveRun) setLiveStatus(msg, isError); };
+    liveBtn.disabled = connectBtn.disabled = true;
+    say("Sending to your website…");
+    let result;
+    try {
+      result = await goLive(published, { title: blank ? "" : form.title.value.trim(), say });
+      showLiveSetup(false);
+    } catch (err) {
+      say(`Not live yet, but your post is saved in this browser. ${(err && err.message) || "Something went wrong."}`, true);
+      if (err instanceof KeyError) { forgetKey(); showLiveSetup(true); }
+      return;
+    } finally {
+      liveBtn.disabled = connectBtn.disabled = false;
+    }
+    say(result.changed ? "Sent. Your website is updating, which usually takes a minute or two…" : "Checking your website…");
+    const live = await waitUntilLive(result.text, { stopped: () => run !== liveRun });
+    say(live
+      ? "Live. Everyone can read it on your website now."
+      : "Sent, but the website hasn't updated yet. Check your blog again in a few minutes.");
+  }
+
+  function connectLive() {
+    try { saveKey(form.liveKey.value); }
+    catch (err) { setLiveStatus(err.message, true); form.liveKey.focus(); return; }
+    form.liveKey.value = "";
+    sendLive();
+  }
+  liveBtn.addEventListener("click", sendLive);
+  connectBtn.addEventListener("click", connectLive);
+  form.liveKey.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); connectLive(); }
+  });
+  forgetBtn.addEventListener("click", () => {
+    forgetKey();
+    showLiveSetup(false);
+    setLiveStatus("Key removed from this browser. To cancel it completely, delete it on GitHub too.");
+  });
+  showLiveSetup(false);
 
   overlay.querySelector("#adminShare").addEventListener("click", async () => {
     const post = currentDraftFromForm();
@@ -398,11 +495,8 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     const published = getLocalPosts().filter((p) => p.status === "published");
     const map = new Map();
     [...seedPosts, ...published].forEach((p) => map.set(p.slug, p));
-    const all = [...map.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
-    const file =
-      "// Generated by the blog editor.\n" +
-      "// Replace blog/posts.js with this file, then commit & push to publish for everyone.\n" +
-      `export const POSTS = ${JSON.stringify(all, null, 2)};\n`;
+    const all = newestFirst([...map.values()]);
+    const file = postsFileText(all);
     const exportStatus = overlay.querySelector("#adminExportStatus");
     exportStatus.hidden = true;
     if (all.some((p) => uploadNamesIn(p.body).length)) {
@@ -428,6 +522,7 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
   });
 
   function close() {
+    liveRun++;
     document.body.style.overflow = "";
     overlay.remove();
     document.removeEventListener("keydown", onEsc);
