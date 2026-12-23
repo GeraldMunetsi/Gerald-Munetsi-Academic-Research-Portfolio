@@ -75,7 +75,7 @@ function esc(s) {
 }
 function parseInlineRuns(text) {
   const runs = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|!\[([^\]]*)\]\((?:https?:\/\/[^\s)]+|blog\/uploads\/[A-Za-z0-9._-]+)\)|\[([^\]]+)\]\(blog\/uploads\/[A-Za-z0-9._-]+\)/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|!\[((?:\[[^\[\]]*\]|[^\]])*)\]\((?:https?:\/\/[^\s)]+|blog\/uploads\/[A-Za-z0-9._-]+)\)|\[((?:\[[^\[\]]*\]|[^\]])+)\]\(blog\/uploads\/[A-Za-z0-9._-]+\)/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) runs.push({ text: text.slice(last, m.index) });
