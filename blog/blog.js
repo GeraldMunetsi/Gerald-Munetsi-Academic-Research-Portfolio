@@ -94,21 +94,43 @@ function splitCover(body) {
   return { cover: null, body };
 }
 
-// Links that stand alone (not in a sentence or a bullet) are shown under the
-// title and left out of the body.
+// Links that aren't part of a sentence or a bullet are shown under the title and
+// left out of the body: links (or plain web addresses) on a line of their own, and
+// links that follow the last sentence of the post.
 const LINK_LINE_RE = /^\[[^\]]+\]\(https?:\/\/[^\s)]+\)$/;
+const URL_LINE_RE = /^https?:\/\/[^\s()[\]*`]+$/;
+const LAST_LINKS_RE = /^(.*?\S)(\s*)((?:\[[^\]]+\]\(https?:\/\/[^\s)]+\)\s*)+)\.?$/;
 function splitLinks(body) {
   const lines = String(body || "").replace(/\r\n/g, "\n").split("\n").map((l) => l.trim());
-  const isLink = (l) => LINK_LINE_RE.test(l);
-  const isProse = (l) => !!l && !/^(# |## |- )/.test(l) && !IMAGE_LINE_RE.test(l) && !FILE_LINE_RE.test(l);
+  const isLink = (l) => LINK_LINE_RE.test(l) || URL_LINE_RE.test(l);
+  const isProse = (l) => !!l && !isLink(l) && !/^(# |## |- )/.test(l) && !IMAGE_LINE_RE.test(l) && !FILE_LINE_RE.test(l);
   const links = [];
+
+  // "Last sentence. [link](…)", or a link stuck straight onto the last word.
+  let last = lines.length - 1;
+  while (last >= 0 && (!lines[last] || isLink(lines[last]) || IMAGE_LINE_RE.test(lines[last]) || FILE_LINE_RE.test(lines[last]))) last--;
+  let trailing = [];
+  if (last >= 0 && isProse(lines[last])) {
+    const m = lines[last].match(LAST_LINKS_RE);
+    if (m && (/[.!?…]["'”’)]?$/.test(m[1]) || (!m[2] && /[\p{L}\p{N}]$/u.test(m[1])))) {
+      lines[last] = m[1];
+      trailing = m[3].match(/\[[^\]]+\]\([^)]+\)/g);
+    }
+  }
+
   for (let i = 0; i < lines.length; i++) {
+    if (i === last) links.push(...trailing);
     if (!isLink(lines[i])) continue;
     let end = i;
     while (end + 1 < lines.length && isLink(lines[end + 1])) end++;
-    // Next to a line of prose, the link is part of that paragraph.
-    if (!isProse(lines[i - 1]) && !isProse(lines[end + 1])) {
-      for (let j = i; j <= end; j++) { links.push(lines[j]); lines[j] = ""; }
+    const before = lines[i - 1], after = lines[end + 1];
+    // A sentence that leads into the link, or carries on after it, keeps it.
+    const partOfSentence = (isProse(before) && /[,:;]$/.test(before)) || (isProse(after) && !/^["'“‘*(]*\p{Lu}/u.test(after));
+    if (!partOfSentence) {
+      for (let j = i; j <= end; j++) {
+        links.push(LINK_LINE_RE.test(lines[j]) ? lines[j] : `[${lines[j].replace(/^https?:\/\//, "")}](${lines[j]})`);
+        lines[j] = "";
+      }
     }
     i = end;
   }
