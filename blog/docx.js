@@ -33,7 +33,7 @@ function dosDateTime(date = new Date()) {
   return { dosTime, dosDate };
 }
 
-function buildZip(files) {
+export function buildZip(files) {
   const { dosTime, dosDate } = dosDateTime();
   const local = [];
   const central = [];
@@ -75,7 +75,7 @@ function esc(s) {
 }
 function parseInlineRuns(text) {
   const runs = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|!\[([^\]]*)\]\((?:https?:\/\/[^\s)]+|blog\/uploads\/[A-Za-z0-9._-]+)\)|\[([^\]]+)\]\(blog\/uploads\/[A-Za-z0-9._-]+\)/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) runs.push({ text: text.slice(last, m.index) });
@@ -83,6 +83,8 @@ function parseInlineRuns(text) {
     else if (m[2] !== undefined) runs.push({ text: m[2], italic: true });
     else if (m[3] !== undefined) runs.push({ text: m[3], code: true });
     else if (m[4] !== undefined) runs.push({ text: `${m[4]} (${m[5]})` });
+    else if (m[6] !== undefined) runs.push({ text: `[Image: ${m[6] || "no caption"}]`, italic: true });
+    else if (m[7] !== undefined) runs.push({ text: `[Document: ${m[7]}]`, italic: true });
     last = re.lastIndex;
   }
   if (last < text.length) runs.push({ text: text.slice(last) });

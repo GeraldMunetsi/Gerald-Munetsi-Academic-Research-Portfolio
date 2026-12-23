@@ -26,11 +26,28 @@ function escapeHtml(s) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+const URL_RE = String.raw`(?:https?:\/\/[^\s)]+|blog\/uploads\/[A-Za-z0-9._-]+)`;
+const IMAGE_RE = new RegExp(String.raw`!\[([^\]]*)\]\((${URL_RE})\)`, "g");
+const IMAGE_LINE_RE = new RegExp(String.raw`^!\[([^\]]*)\]\((${URL_RE})\)$`);
+const FILE_RE = /\[([^\]]+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)/g;
+const FILE_LINE_RE = /^\[([^\]]+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)$/;
+
+function fileExt(path) { return path.slice(path.lastIndexOf(".") + 1).toLowerCase(); }
+// PDFs open in a new tab; other documents download.
+function fileLinkHTML(label, path) {
+  return `<a href="${path}" ${fileExt(path) === "pdf" ? 'target="_blank" rel="noopener"' : "download"}>${label}</a>`;
+}
+function figureHTML(caption, src) {
+  const text = escapeHtml(caption);
+  return `<figure class="post-figure"><img src="${escapeHtml(src)}" alt="${text}" />${text ? `<figcaption>${text}</figcaption>` : ""}</figure>`;
+}
 function inline(s) {
   let out = escapeHtml(s);
   out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/\*(.+?)\*/g, "<em>$1</em>");
   out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+  out = out.replace(IMAGE_RE, '<img src="$2" alt="$1" />');
+  out = out.replace(FILE_RE, (_, label, path) => fileLinkHTML(label, path));
   out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   return out;
 }
@@ -44,6 +61,10 @@ function renderMarkdownLite(src) {
   lines.forEach((raw) => {
     const line = raw.trim();
     if (!line) { flushPara(); flushList(); return; }
+    const image = line.match(IMAGE_LINE_RE);
+    if (image) { flushPara(); flushList(); out.push(figureHTML(image[1], image[2])); return; }
+    const file = line.match(FILE_LINE_RE);
+    if (file) { flushPara(); flushList(); out.push(`<p class="post-file">${fileLinkHTML(escapeHtml(file[1]), file[2])}<span>${fileExt(file[2])}</span></p>`); return; }
     if (line.startsWith("## ")) { flushPara(); flushList(); out.push(`<h3>${inline(line.slice(3))}</h3>`); return; }
     if (line.startsWith("# ")) { flushPara(); flushList(); out.push(`<h2>${inline(line.slice(2))}</h2>`); return; }
     if (line.startsWith("- ")) { flushPara(); list.push(line.slice(2)); return; }
@@ -105,6 +126,10 @@ function renderDetail(root, slug) {
     return;
   }
   root.innerHTML = postDetailHTML(post);
+  // Only on the browser the post was written in: its files may not be committed yet.
+  if (getLocalPosts().some((p) => p.slug === slug)) {
+    import("./uploads.js").then((m) => m.showLocalUploads(root)).catch(() => {});
+  }
 }
 function route() {
   const root = document.getElementById("blogRoot");

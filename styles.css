@@ -491,6 +491,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .post-detail__body a { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .post-detail__body a:hover { color: var(--gold-deep); }
 .post-detail__body code { background: var(--bg-3); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+.post-detail__body img { max-width: 100%; height: auto; border-radius: var(--radius); }
+.post-figure { margin: 30px 0; }
+.post-figure img { display: block; margin-inline: auto; }
+.post-figure figcaption { margin-top: 10px; text-align: center; font-size: .88rem; color: var(--muted); }
+.post-detail__body .post-file {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.post-file a { min-width: 0; overflow-wrap: anywhere; }
+.post-file span { font-family: var(--font-head); font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
 
 @media (max-width: 720px) {
   .blog-hero { padding-top: 118px; }
@@ -544,6 +554,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-form input:focus, .admin-form textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
 .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.admin-insert { display: flex; flex-direction: column; gap: 10px; }
+.admin-insert__link { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+.admin-insert__link[hidden] { display: none; }
+.admin-insert__link input { min-width: 0; }
+.admin-export-status { flex-basis: 100%; }
 .admin-hint { font-size: .78rem; color: var(--muted); margin: 0; line-height: 1.5; }
 
 .admin-share {
@@ -562,4 +577,5 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 @media (max-width: 640px) {
   .admin-panel__body { grid-template-columns: 1fr; }
   .admin-row { grid-template-columns: 1fr; }
+  .admin-insert__link { grid-template-columns: 1fr; }
 }
