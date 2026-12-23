@@ -289,7 +289,9 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
       }
     }
     if (added.length) {
-      form.body.selectionStart = form.body.selectionEnd; // never overwrite selected text
+      // Go after the current line: never overwrite selected text, or land inside another file's caption.
+      const lineEnd = form.body.value.indexOf("\n", form.body.selectionEnd);
+      form.body.selectionStart = form.body.selectionEnd = lineEnd < 0 ? form.body.value.length : lineEnd;
       insertInBody(added.map((a) => a.text).join("\n\n"), { ownLine: true, label: added.length === 1 ? added[0].label : "" });
     }
     if (failed.length) setInsertStatus(`Not added. ${failed.join("; ")}.`, true);
