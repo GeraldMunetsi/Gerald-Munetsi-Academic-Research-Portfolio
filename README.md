@@ -74,8 +74,9 @@ subpath (`/<repo>/`) or a root user site.
 - **Roles** (typewriter): edit the `roles` array near the top of `script.js`.
 - **Colours**: change the CSS variables in `:root` in `styles.css`.
 - **Content**: everything is plain HTML in `index.html`.
-- **Contact email**: update the `mailto:` links in `index.html` if Gerald prefers a
-  different address (currently `germunetsi15@gmail.com` — swap as needed).
+- **Contact emails and phone**: update the `mailto:` and `tel:` links in the Contact
+  section of `index.html` (currently `germunetsi15@gmail.com`, `gmm71@cantab.ac.uk`
+  and `+44 7851 308341`).
 - **Blog posts**: add entries directly to the `POSTS` array in `blog/posts.js`
   following the shape documented at the top of that file, then commit.
 - **Live button**: the editor's Live button commits published posts and their files
