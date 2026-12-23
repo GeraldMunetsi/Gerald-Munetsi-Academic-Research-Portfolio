@@ -19,6 +19,7 @@ hosts cleanly on **GitHub Pages**.
 │   └── live.js         # the panel's Live button: commits posts to this repo
 ├── styles.css         # design system + layout (warm, light, editorial)
 ├── script.js          # typewriter roles, scroll reveals, lightbox, nav
+├── visits.js          # private visit counter (GoatCounter, no cookies)
 ├── .nojekyll          # tells GitHub Pages to skip Jekyll processing
 ├── images/            # photos (see images/README.md for filenames)
 └── README.md
@@ -82,5 +83,8 @@ subpath (`/<repo>/`) or a root user site.
   to `main` using a GitHub key (a fine-grained token for this repository only, with
   Contents: read and write). The key is entered in the editor and stays in that
   browser. Never commit it: this repo is public.
+- **Visit counter**: `visits.js` sends anonymous visits to GoatCounter. Sign in at
+  <https://geraldmunetsi.goatcounter.com> to see the numbers. If the account name is
+  different, change `ACCOUNT` at the top of `visits.js`.
 - **Send-for-review email**: see the setup steps at the top of `blog/email-config.js`
   to enable real one-click sending (free account, no server needed).
