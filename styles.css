@@ -395,6 +395,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .footer__made { font-family: var(--font-head); }
 .footer__top { font-family: var(--font-head); font-weight: 600; color: var(--indigo); }
 .footer__top:hover { color: var(--gold-deep); }
+.footer__visits { flex-basis: 100%; margin: 0; font-size: .78rem; }
+.footer__visits a, .footer__visits button { color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer__visits button { background: none; border: 0; padding: 0; cursor: pointer; }
+.footer__visits a:hover, .footer__visits button:hover { color: var(--gold-deep); }
 
 /* ============================================================
    RESPONSIVE
