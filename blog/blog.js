@@ -20,6 +20,11 @@ function getPublicPosts() {
   return [...map.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+// Only on the browser a post was written in: its files may not be committed yet.
+function useLocalUploads(root) {
+  import("./uploads.js").then((m) => m.showLocalUploads(root)).catch(() => {});
+}
+
 /* ---------------- tiny markdown-lite ---------------- */
 function escapeHtml(s) {
   return String(s)
@@ -27,10 +32,11 @@ function escapeHtml(s) {
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 const URL_RE = String.raw`(?:https?:\/\/[^\s)]+|blog\/uploads\/[A-Za-z0-9._-]+)`;
-const IMAGE_RE = new RegExp(String.raw`!\[([^\]]*)\]\((${URL_RE})\)`, "g");
-const IMAGE_LINE_RE = new RegExp(String.raw`^!\[([^\]]*)\]\((${URL_RE})\)$`);
-const FILE_RE = /\[([^\]]+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)/g;
-const FILE_LINE_RE = /^\[([^\]]+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)$/;
+// A caption or label may itself contain [brackets], e.g. "Figure [1]".
+const IMAGE_RE = new RegExp(String.raw`!\[((?:\[[^\[\]]*\]|[^\]])*)\]\((${URL_RE})\)`, "g");
+const IMAGE_LINE_RE = new RegExp(String.raw`^!\[((?:(?!\]\(|!\[).)*)\]\((${URL_RE})\)$`);
+const FILE_RE = /\[((?:\[[^\[\]]*\]|[^\]])+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)/g;
+const FILE_LINE_RE = /^\[((?:\[[^\[\]]*\]|[^\]])+)\]\((blog\/uploads\/[A-Za-z0-9._-]+)\)$/;
 
 function fileExt(path) { return path.slice(path.lastIndexOf(".") + 1).toLowerCase(); }
 // PDFs open in a new tab; other documents download.
@@ -74,6 +80,20 @@ function renderMarkdownLite(src) {
   return out.join("\n");
 }
 
+// The first image on a line of its own is the post's cover: it is shown above
+// the title and on the post's card, and left out of the body.
+function splitCover(body) {
+  const lines = String(body || "").replace(/\r\n/g, "\n").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const image = lines[i].trim().match(IMAGE_LINE_RE);
+    if (image) {
+      lines[i] = "";
+      return { cover: { caption: image[1], src: image[2] }, body: lines.join("\n") };
+    }
+  }
+  return { cover: null, body };
+}
+
 /* ---------------- rendering ---------------- */
 function formatDate(d) {
   try { return new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
@@ -84,8 +104,10 @@ function tagsHTML(tags) {
 }
 function postCardHTML(p) {
   const href = `#/${encodeURIComponent(p.slug)}`;
+  const { cover } = splitCover(p.body);
   return `
-  <article class="post-card reveal is-in">
+  <article class="post-card reveal is-in">${cover ? `
+    <a class="post-card__cover" href="${href}" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(cover.src)}" alt="" /></a>` : ""}
     <p class="post-card__meta"><time datetime="${p.date}">${formatDate(p.date)}</time></p>
     <h3><a href="${href}">${escapeHtml(p.title)}</a></h3>
     <p class="post-card__excerpt">${escapeHtml(p.excerpt)}</p>
@@ -94,13 +116,15 @@ function postCardHTML(p) {
   </article>`;
 }
 function postDetailHTML(p) {
+  const { cover, body } = splitCover(p.body);
   return `
   <article class="post-detail reveal is-in">
-    <a class="post-detail__back" href="#/">&larr; All posts</a>
+    <a class="post-detail__back" href="#/">&larr; All posts</a>${cover ? `
+    <div class="post-detail__cover">${figureHTML(cover.caption, cover.src)}</div>` : ""}
     <p class="post-detail__meta"><time datetime="${p.date}">${formatDate(p.date)}</time></p>
     <h1>${escapeHtml(p.title)}</h1>
     <div class="post-detail__tags">${tagsHTML(p.tags)}</div>
-    <div class="post-detail__body">${renderMarkdownLite(p.body)}</div>
+    <div class="post-detail__body">${renderMarkdownLite(body)}</div>
     <a class="post-detail__back post-detail__back--bottom" href="#/">&larr; All posts</a>
   </article>`;
 }
@@ -118,6 +142,7 @@ function renderList(root) {
     return;
   }
   root.innerHTML = `<div class="post-grid">${posts.map(postCardHTML).join("")}</div>`;
+  if (getLocalPosts().length) useLocalUploads(root);
 }
 function renderDetail(root, slug) {
   const post = getPublicPosts().find((p) => p.slug === slug);
@@ -126,10 +151,7 @@ function renderDetail(root, slug) {
     return;
   }
   root.innerHTML = postDetailHTML(post);
-  // Only on the browser the post was written in: its files may not be committed yet.
-  if (getLocalPosts().some((p) => p.slug === slug)) {
-    import("./uploads.js").then((m) => m.showLocalUploads(root)).catch(() => {});
-  }
+  if (getLocalPosts().some((p) => p.slug === slug)) useLocalUploads(root);
 }
 function route() {
   const root = document.getElementById("blogRoot");
