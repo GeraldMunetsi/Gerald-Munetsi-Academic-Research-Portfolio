@@ -15,7 +15,7 @@ placeholder rather than showing a broken image.
 | `wolfson-gown.jpg` | In academic gown by the "RING TRUE" crest / Wolfson College entrance | About section |
 | `hdr-uk-office.jpg` | Standing in front of the "HDR UK — Health Data Research UK" sign | Notable Work timeline (HDR-UK conference) |
 | `cambridge-health-futures.jpg` | Standing before the "Cambridge Health Futures Conference" screen | Notable Work timeline (Bayesian phylodynamics conference) |
-| `global-power-forum.jpg` | Three men in navy suits, "Global Power Forum" / Wolfson College banner | Notable Work (Policy & Advocacy panel) |
+| `ipep-foundational-workshop.jpg` | iPEP Foundational Workshop, two people either side of the Africa Pandemic Sciences Collaborative banner | Notable Work (Policy & Advocacy panel) |
 
 ## Gallery — Academic & Research
 
