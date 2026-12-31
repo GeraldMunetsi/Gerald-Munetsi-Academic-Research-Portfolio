@@ -237,6 +237,9 @@
                 </div>
               </div>
             </li>
+          </ol>
+          <!-- Papers behind the "See more" button -->
+          <ol class="timeline" id="papersMore">
             <li class="timeline__item">
               <span class="timeline__year">2026</span>
               <div class="timeline__content">
@@ -259,6 +262,7 @@
               </div>
             </li>
           </ol>
+          <button class="btn btn--primary more-toggle" id="papersToggle" type="button" aria-expanded="false" aria-controls="papersMore" hidden>See more</button>
         </div>
 
         <!-- Policy & advocacy -->
@@ -488,7 +492,7 @@
             </div>
           </div>
         </div>
-        <button class="btn btn--primary gallery__toggle" id="galleryToggle" type="button" aria-expanded="false" aria-controls="galleryMore" hidden>See more</button>
+        <button class="btn btn--primary more-toggle" id="galleryToggle" type="button" aria-expanded="false" aria-controls="galleryMore" hidden>See more</button>
       </div>
     </section>
 

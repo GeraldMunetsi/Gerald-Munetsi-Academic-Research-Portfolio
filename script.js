@@ -133,10 +133,11 @@
     counters.forEach(runCounter);
   }
 
-  /* ---------- Gallery: See more / See less ---------- */
-  var more = document.getElementById("galleryMore");
-  var moreBtn = document.getElementById("galleryToggle");
-  if (more && moreBtn) {
+  /* ---------- See more / See less (papers and gallery) ---------- */
+  function setUpSeeMore(moreId, buttonId) {
+    var more = document.getElementById(moreId);
+    var moreBtn = document.getElementById(buttonId);
+    if (!more || !moreBtn) return;
     more.hidden = true;
     moreBtn.hidden = false;
     moreBtn.addEventListener("click", function () {
@@ -148,6 +149,8 @@
       if (!open) moreBtn.scrollIntoView({ block: "center", behavior: "auto" });
     });
   }
+  setUpSeeMore("papersMore", "papersToggle");
+  setUpSeeMore("galleryMore", "galleryToggle");
 
   /* ---------- Lightbox for gallery ---------- */
   var lb = document.getElementById("lightbox");
