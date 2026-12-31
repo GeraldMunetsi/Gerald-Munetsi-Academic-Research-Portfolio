@@ -398,7 +398,18 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 /* ============================================================
    CONTACT
    ============================================================ */
-.contact { background: linear-gradient(160deg, var(--indigo) 0%, #1c1e52 60%, #14163f 100%); color: #fff; }
+/* The dark layer over the picture keeps the white writing readable */
+.contact {
+  background: linear-gradient(90deg, rgba(4,5,16,.62) 0%, rgba(4,5,16,.45) 50%, rgba(4,5,16,.1) 100%),
+    url("images/contact-background.webp") center / cover no-repeat #04050f;
+  color: #fff;
+}
+@media (max-width: 960px) {
+  .contact {
+    background: linear-gradient(rgba(4,5,16,.57), rgba(4,5,16,.57)),
+      url("images/contact-background-phone.webp") center / cover no-repeat #04050f;
+  }
+}
 .contact__inner { display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(30px, 5vw, 60px); align-items: center; }
 .contact .section__kicker { color: #fff; }
 .contact .section__kicker::before { background: var(--gold); }
