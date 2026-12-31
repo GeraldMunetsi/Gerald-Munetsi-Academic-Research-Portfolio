@@ -391,7 +391,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 /* The groups behind the "See more" button (script.js hides them; without scripts they all show) */
 .gallery__more[hidden] { display: none; }
 .gallery__more .gallery__category { margin-top: 56px; }
-.gallery__toggle { display: flex; width: fit-content; margin: 44px auto 0; }
+.more-toggle { display: flex; width: fit-content; margin: 44px auto 0; }
+.timeline + .more-toggle { margin-top: 18px; } /* each paper already has space below it */
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(6,9,18,.9); display: none; place-items: center; padding: 24px; backdrop-filter: blur(6px); }
