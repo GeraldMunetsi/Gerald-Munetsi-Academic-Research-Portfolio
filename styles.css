@@ -231,6 +231,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .about { background: var(--bg-2); }
 .about__prose p { color: var(--ink-2); margin: 16px 0 0; font-size: 1.12rem; line-height: 1.75; }
 .about__prose strong { color: var(--ink); font-weight: 600; }
+.about__prose a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.about__prose a strong { color: var(--indigo); }
+.about__prose a:hover strong { color: var(--gold-deep); }
 
 .about__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 34px 0 0; }
 .stat { background: #fff; border: 1px solid #d4d4d4; border-radius: var(--radius); padding: 18px; text-align: center; }
