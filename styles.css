@@ -212,11 +212,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 }
 
 /* ---------- Marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg-3); padding: 16px 0; }
+.marquee { overflow: hidden; border-block: 1px solid #d4d4d4; background: #fff; padding: 16px 0; }
 .marquee__track { display: flex; width: max-content; animation: marquee 50s linear infinite; font-family: var(--font-head); font-weight: 600; color: var(--ink-2); }
 .marquee__group { display: flex; flex: none; gap: 26px; padding-right: 26px; }
 .marquee__track span { white-space: nowrap; font-size: 1.02rem; }
-.marquee__track span:nth-child(even) { color: var(--gold-deep); }
+.marquee__track span:nth-child(even) { color: var(--ink); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; width: auto; }
