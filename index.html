@@ -115,69 +115,88 @@
       </a>
     </section>
 
-    <!-- Marquee of themes -->
-    <div class="marquee" aria-hidden="true">
+    <!-- Moving strip of skills (the second group is a copy, so the loop has no gap) -->
+    <div class="marquee">
       <div class="marquee__track">
-        <span>Deep Learning</span><span>·</span>
-        <span>Agent-Based Models</span><span>·</span>
-        <span>Bayesian Inference</span><span>·</span>
-        <span>Phylodynamics</span><span>·</span>
-        <span>One Health</span><span>·</span>
-        <span>Epidemic Emulation</span><span>·</span>
-        <span>Health Policy</span><span>·</span>
-        <span>Social Entrepreneurship</span><span>·</span>
-        <span>Deep Learning</span><span>·</span>
-        <span>Agent-Based Models</span><span>·</span>
-        <span>Bayesian Inference</span><span>·</span>
-        <span>Phylodynamics</span><span>·</span>
-        <span>One Health</span><span>·</span>
-        <span>Epidemic Emulation</span><span>·</span>
-        <span>Health Policy</span><span>·</span>
-        <span>Social Entrepreneurship</span><span>·</span>
+        <div class="marquee__group">
+          <span>R</span><span aria-hidden="true">·</span>
+          <span>Python</span><span aria-hidden="true">·</span>
+          <span>Stan</span><span aria-hidden="true">·</span>
+          <span>R-INLA</span><span aria-hidden="true">·</span>
+          <span>HPC</span><span aria-hidden="true">·</span>
+          <span>Git/GitHub</span><span aria-hidden="true">·</span>
+          <span>PyTorch</span><span aria-hidden="true">·</span>
+          <span>Machine Learning and Deep Learning</span><span aria-hidden="true">·</span>
+          <span>Compartmental and Agent-Based Modelling</span><span aria-hidden="true">·</span>
+          <span>Spatio-Temporal Modelling</span><span aria-hidden="true">·</span>
+          <span>Bayesian Emulation</span><span aria-hidden="true">·</span>
+          <span>Bayesian Hierarchical Models</span><span aria-hidden="true">·</span>
+          <span>Stakeholder Engagement</span><span aria-hidden="true">·</span>
+          <span>Evidence &amp; Policy Briefs</span><span aria-hidden="true">·</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>R</span><span aria-hidden="true">·</span>
+          <span>Python</span><span aria-hidden="true">·</span>
+          <span>Stan</span><span aria-hidden="true">·</span>
+          <span>R-INLA</span><span aria-hidden="true">·</span>
+          <span>HPC</span><span aria-hidden="true">·</span>
+          <span>Git/GitHub</span><span aria-hidden="true">·</span>
+          <span>PyTorch</span><span aria-hidden="true">·</span>
+          <span>Machine Learning and Deep Learning</span><span aria-hidden="true">·</span>
+          <span>Compartmental and Agent-Based Modelling</span><span aria-hidden="true">·</span>
+          <span>Spatio-Temporal Modelling</span><span aria-hidden="true">·</span>
+          <span>Bayesian Emulation</span><span aria-hidden="true">·</span>
+          <span>Bayesian Hierarchical Models</span><span aria-hidden="true">·</span>
+          <span>Stakeholder Engagement</span><span aria-hidden="true">·</span>
+          <span>Evidence &amp; Policy Briefs</span><span aria-hidden="true">·</span>
+        </div>
       </div>
     </div>
 
     <!-- About -->
     <section class="section about" id="about">
-      <div class="container about__grid">
-        <div class="about__media reveal">
-          <img src="images/wolfson-gown.jpg" alt="Gerald Munetsi at Wolfson College, University of Cambridge"
-               onerror="this.closest('.about__media').classList.add('img-fallback')" />
-          <div class="about__media-tag">Wolfson College · Cambridge</div>
-        </div>
-
+      <div class="container">
         <div class="about__body">
-          <p class="section__kicker reveal">About</p>
-          <h2 class="section__title reveal">Where machine learning meets public health</h2>
+          <h2 class="section__title reveal">About me</h2>
 
           <div class="about__prose reveal">
             <p>
-              Gerald Munetsi is a researcher working at the intersection of deep learning and infectious-disease modelling. 
-              He is a Mastercard Foundation Scholar and has completed an MPhil in Population Health Sciences at the MRC 
-              Biostatistics Unit, University of Cambridge, having previously earned a first degree in Applied Mathematics from 
-              the University of Zimbabwe. 
+              I am a researcher at the intersection of <strong>deep learning</strong> and
+              <strong>infectious disease modelling</strong>. I develop scalable statistical and machine-learning methods
+              that turn complex epidemiological data into <em>evidence for public-health decisions</em>. A
+              <strong>Mastercard Foundation Scholar</strong>, I hold an <strong>MPhil in Population Health Sciences
+              (Health Data Science)</strong> from the MRC Biostatistics Unit, <em>University of Cambridge</em>, and an
+              undergraduate degree in Applied Mathematics from the <em>University of Zimbabwe</em>. I also bring industry
+              experience as a data scientist, having delivered machine-learning and deep-learning projects in health and
+              real estate.
             </p>
+            <div class="about__cols">
+            <div>
             <p>
-              He is currently an Assistant Research Fellow at the Centre for Epidemiology Modelling 
-              and Analysis (CEMA), where he contributes to the following projects: 
-              <strong>Dynamic Transmission Modelling for Schistosomiasis and Soil-Transmitted Helminths</strong> 
-              for the WHO Expanded Project for Elimination of Neglected Tropical Diseases (NTDs), and 
-              <strong>Mathematical Modelling to Establish the Transmission Dynamics and Burden of Visceral 
-                Leishmaniasis in Kenya and Ethiopia to Inform Targeted Control and Elimination Strategies 
-                (ENDVL Afrika).</strong>He is also currently implementing a Policy Fellowship awarded by 
-              the Africa Pandemic Sciences Collaborative, focusing on AI-enhanced One Health surveillance.
+              I am an <strong>Assistant Research Fellow</strong> at the <strong>Centre for Epidemiological Modelling and
+              Analysis (CEMA)</strong>, where my work includes:
             </p>
+            <ol class="about__list">
+              <li><strong>Vaccine Portfolio Optimization and Prioritization (VPOP):</strong> evidence to guide vaccine investment and prioritisation in Kenya</li>
+              <li><strong>Dynamic transmission modelling of schistosomiasis and soil-transmitted helminths</strong> for the <em>WHO Expanded Special Project for Elimination of Neglected Tropical Diseases (ESPEN)</em></li>
+              <li><strong>ENDVL Afrika:</strong> mathematical modelling of the transmission dynamics and burden of visceral leishmaniasis in Kenya and Ethiopia to inform targeted control and elimination strategies</li>
+              <li><strong>Africa Pandemic Sciences Collaborative Policy Fellowship:</strong> AI-enhanced One Health surveillance for Zimbabwe and Egypt</li>
+            </ol>
+            </div>
+            <div>
+            <p>My research focuses on:</p>
+            <ul class="about__list">
+              <li><strong>Vaccine optimisation</strong> and prioritisation</li>
+              <li><strong>Transmission modelling</strong>, using compartmental and agent-based models</li>
+              <li><strong>Machine learning and deep learning</strong>, including <em>Bayesian emulation</em> and <em>approximate Bayesian inference</em></li>
+              <li><strong>Geostatistical modelling</strong> and scalable, flexible methods for spatiotemporal statistics and Bayesian machine learning</li>
+            </ul>
+            </div>
+            </div>
             <p>
-             His research interests centre on:
-              <ul><li>Infectious-disease and NTD modelling using compartmental and agent-based models</li>
-              <li>Surrogate modelling and approximate Bayesian inference</li>
-              <li>Geostatistical modelling</li>
-              <li>Scalable and flexible methods for spatiotemporal statistics and Bayesian machine learning</li></ul>
-
-            <br>
-            Beyond his technical work, Gerald has collaborated with several NGOs across Zimbabwe, the UK, and South Africa.
-            His experience includes leading youth development and outreach initiatives, writing grant proposals, and engaging 
-            stakeholders to support impactful social programmes.
+              Beyond research, I have worked with NGOs in <em>Zimbabwe, the UK and South Africa</em>, leading youth
+              development and outreach initiatives, writing grant proposals and engaging stakeholders to deliver social
+              programmes.
             </p>
           </div>
 
@@ -194,11 +213,6 @@
               <span class="stat__num" data-count="3">0</span>
               <span class="stat__label">Learned societies</span>
             </div>
-          </div>
-
-          <div class="about__tags reveal">
-            <span>Python</span><span>PyTorch</span><span>R</span><span>Bayesian Statistics</span>
-            <span>Agent-Based Modelling</span><span>Genomic Epidemiology</span><span>Operations Research</span>
           </div>
         </div>
       </div>
