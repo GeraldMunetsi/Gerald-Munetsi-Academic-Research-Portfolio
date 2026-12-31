@@ -264,8 +264,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .timeline__year { font-family: var(--font-head); font-weight: 700; font-size: .82rem; color: #000; text-align: right; padding-top: 2px; white-space: nowrap; }
 .timeline__content { position: relative; padding-left: 8px; display: flex; align-items: flex-start; gap: 18px; justify-content: space-between; }
 .timeline__text { flex: 1; min-width: 0; }
-.timeline__text h4 { font-size: 1.06rem; color: var(--ink); }
-.timeline__text p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
+.timeline__text h4 { font-size: 1.06rem; color: #000; }
+.timeline__text p { color: #000; margin: 6px 0 0; font-size: .95rem; }
 .timeline__thesis { margin: 14px 0 8px; }
 .timeline__thumb {
   flex: 0 0 auto; width: 84px; height: 84px; border-radius: 12px; overflow: hidden;
@@ -278,7 +278,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .timeline__figure { grid-column: 2; margin: -14px 0 0; padding-left: 8px; position: relative; min-width: 0; }
 .timeline__figure .callout { display: block; padding: 0; } /* the drawing is transparent and has its own margins */
 .timeline__figure img { width: 100%; height: auto; }
-.timeline__figure figcaption { margin-top: 10px; font-size: .84rem; color: var(--muted); }
+.timeline__figure figcaption { margin-top: 10px; font-size: .84rem; color: #000; }
 @media (max-width: 720px) {
   .timeline__figure { grid-column: 1 / -1; padding-left: 0; }
   .timeline__figure figcaption { padding: 10px 0 4px; margin: 0; background: var(--bg); }
@@ -290,8 +290,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 
 /* Callout */
 .callout { background: linear-gradient(135deg, color-mix(in srgb, var(--indigo) 8%, var(--bg-2)), var(--bg-2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
-.callout p { margin: 0; color: var(--ink-2); }
-.callout strong { color: var(--ink); }
+.callout p { margin: 0; color: #000; }
+.callout strong { color: #000; }
 
 .work__policy { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: stretch; }
 .work__policy-media {
@@ -309,8 +309,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .work__policy a:hover { color: #000; }
 .work__policy > .callout { display: flex; flex-direction: column; justify-content: center; }
 .work__policy-wide { grid-column: 1 / -1; }
-.callout .work__policy-skills-title { margin-top: 16px; font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--ink); }
-.work__policy-skills { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; }
+.callout .work__policy-skills-title { margin-top: 16px; font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: #000; }
+.work__policy-skills { margin: 10px 0 0; padding-left: 20px; color: #000; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; }
 .work__policy-skills li::marker { color: #000; }
 
 .work__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 46px); margin-top: 20px; }
