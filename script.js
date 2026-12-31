@@ -133,7 +133,7 @@
     counters.forEach(runCounter);
   }
 
-  /* ---------- See more / See less (papers and gallery) ---------- */
+  /* ---------- See more / See less (papers, projects and gallery) ---------- */
   function setUpSeeMore(moreId, buttonId) {
     var more = document.getElementById(moreId);
     var moreBtn = document.getElementById(buttonId);
@@ -150,6 +150,7 @@
     });
   }
   setUpSeeMore("papersMore", "papersToggle");
+  setUpSeeMore("projectsMore", "projectsToggle");
   setUpSeeMore("galleryMore", "galleryToggle");
 
   /* ---------- Lightbox for gallery ---------- */
