@@ -369,8 +369,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .gal { position: relative; aspect-ratio: 3 / 2; margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; background: linear-gradient(135deg, var(--indigo), var(--emerald)); }
 .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .gal:hover img { transform: scale(1.06); }
-.gal figcaption { position: absolute; inset: auto 0 0 0; padding: 26px 16px 12px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: .86rem; background: linear-gradient(to top, rgba(6,9,18,.82), transparent); transform: translateY(6px); opacity: 0; transition: opacity .3s, transform .3s; }
-.gal:hover figcaption, .gal:focus-within figcaption { opacity: 1; transform: none; }
+.gal figcaption { position: absolute; inset: auto 0 0 0; padding: 34px 16px 12px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: .86rem; background: linear-gradient(to top, rgba(6,9,18,.88), rgba(6,9,18,.6) 55%, transparent); }
 .gal.img-fallback::before { z-index: 1; }
 
 /* Lightbox */
