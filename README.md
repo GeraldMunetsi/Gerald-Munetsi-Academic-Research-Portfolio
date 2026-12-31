@@ -84,6 +84,10 @@ subpath (`/<repo>/`) or a root user site.
   to `main` using a GitHub key (a fine-grained token for this repository only, with
   Contents: read and write). The key is entered in the editor and stays in that
   browser. Never commit it: this repo is public.
+- **CV**: the home page's CV button opens `files/gerald-munetsi-cv.pdf` and stays hidden
+  until that file exists. Replace it from the blog editor (Your CV, then Choose PDF), or
+  upload a PDF with exactly that name to `files/` on GitHub. It is public, and so are
+  its older versions in the repo's history.
 - **Visit counter**: `visits.js` sends anonymous visits to GoatCounter. Sign in at
   <https://geraldmunetsi.goatcounter.com> to see the numbers. If the account name is
   different, change `ACCOUNT` at the top of `visits.js`.

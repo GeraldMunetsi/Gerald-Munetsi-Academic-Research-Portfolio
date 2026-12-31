@@ -3,7 +3,7 @@
 import { buildDocxBlob, buildZip } from "./docx.js";
 import { EMAILJS_CONFIG } from "./email-config.js";
 import { addUpload, getUpload, uploadNamesIn, IMAGE_ACCEPT, DOC_ACCEPT } from "./uploads.js";
-import { NEW_KEY_URL, REPO_NAME, KeyError, hasKey, saveKey, forgetKey, goLive, waitUntilLive, newestFirst, postsFileText } from "./live.js";
+import { NEW_KEY_URL, REPO_NAME, KeyError, hasKey, saveKey, forgetKey, goLive, waitUntilLive, checkCv, sendCv, waitUntilCvLive, newestFirst, postsFileText } from "./live.js";
 
 export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender }) {
   if (document.getElementById("gmAdminModal")) return;
@@ -101,6 +101,16 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
           </div>
         </form>
       </div>
+      <section class="admin-form admin-cv" id="adminCv" aria-label="Your CV">
+        <h3>Your CV</h3>
+        <p class="admin-hint">This is the PDF behind the CV button on your home page. A new one replaces the old one. Anyone can read it, and older versions stay in your website's public history on GitHub, so leave out your home address, date of birth and ID numbers.</p>
+        <div class="admin-share__row">
+          <button type="button" class="btn btn--ghost btn--sm" id="adminCvChoose">Choose PDF</button>
+          <button type="button" class="btn btn--primary btn--sm" id="adminCvSend" hidden>Put CV live</button>
+        </div>
+        <p class="admin-share__status" id="adminCvStatus" role="status"></p>
+        <input type="file" id="adminCvFile" accept=".pdf,application/pdf" aria-label="CV as a PDF" hidden />
+      </section>
       <div class="admin-panel__foot">
         <span>Prefer to update the site by hand?</span>
         <button type="button" class="btn btn--ghost btn--sm" id="adminExport">Download posts.js</button>
@@ -402,12 +412,19 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
   const connectBtn = overlay.querySelector("#adminLiveConnect");
   const liveSetup = overlay.querySelector("#adminLiveSetup");
   const forgetBtn = overlay.querySelector("#adminLiveForget");
+  const keyInput = liveSetup.querySelector("input");
   let liveRun = 0; // a newer click, or closing the editor, ends the wait of an older one
+  // The key setup serves both the Live button and the CV: it opens under whichever needs it.
+  const forPosts = { home: liveSetup.parentElement, send: sendLive, say: setLiveStatus };
+  const forCv = { home: overlay.querySelector("#adminCv"), send: putCvLive, say: setCvStatus };
+  let setupFor = forPosts;
 
-  function showLiveSetup(show) {
+  function showLiveSetup(show, target = forPosts) {
+    setupFor = target;
+    target.home.append(liveSetup);
     liveSetup.hidden = !show;
     forgetBtn.hidden = !hasKey();
-    if (show) form.liveKey.focus();
+    if (show) keyInput.focus();
   }
 
   async function sendLive() {
@@ -441,14 +458,14 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
   }
 
   function connectLive() {
-    try { saveKey(form.liveKey.value); }
-    catch (err) { setLiveStatus(err.message, true); form.liveKey.focus(); return; }
-    form.liveKey.value = "";
-    sendLive();
+    try { saveKey(keyInput.value); }
+    catch (err) { setupFor.say(err.message, true); keyInput.focus(); return; }
+    keyInput.value = "";
+    setupFor.send();
   }
   liveBtn.addEventListener("click", sendLive);
   connectBtn.addEventListener("click", connectLive);
-  form.liveKey.addEventListener("keydown", (e) => {
+  keyInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") { e.preventDefault(); connectLive(); }
   });
   forgetBtn.addEventListener("click", () => {
@@ -457,6 +474,64 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
     setLiveStatus("Key removed from this browser. To cancel it completely, delete it on GitHub too.");
   });
   showLiveSetup(false);
+
+  /* ---------------- CV ---------------- */
+  const cvInput = overlay.querySelector("#adminCvFile");
+  const cvChoose = overlay.querySelector("#adminCvChoose");
+  const cvSend = overlay.querySelector("#adminCvSend");
+  let cvFile = null;
+  let cvRun = 0;
+
+  function setCvStatus(msg, isError = false) {
+    const el = overlay.querySelector("#adminCvStatus");
+    el.textContent = msg;
+    el.classList.toggle("is-error", isError);
+  }
+  function setCvFile(file) {
+    cvFile = file;
+    cvSend.hidden = !file;
+  }
+
+  cvChoose.addEventListener("click", () => cvInput.click());
+  cvInput.addEventListener("change", async () => {
+    const file = cvInput.files[0];
+    cvInput.value = "";
+    if (!file) return;
+    cvRun++;
+    setCvFile(null);
+    try { await checkCv(file); }
+    catch (err) { setCvStatus(err.message, true); return; }
+    setCvFile(file);
+    setCvStatus(`${file.name} is ready. It isn't on your website yet.`);
+  });
+
+  async function putCvLive() {
+    if (!cvFile) return;
+    if (!hasKey()) { showLiveSetup(true, forCv); return; }
+    const file = cvFile;
+    const run = ++cvRun;
+    const say = (msg, isError) => { if (run === cvRun) setCvStatus(msg, isError); };
+    cvChoose.disabled = cvSend.disabled = connectBtn.disabled = true;
+    say("Sending your CV to your website…");
+    let changed;
+    try {
+      changed = await sendCv(file);
+      showLiveSetup(false);
+    } catch (err) {
+      say(`Your CV isn't live yet. ${(err && err.message) || "Something went wrong."}`, true);
+      if (err instanceof KeyError) { forgetKey(); showLiveSetup(true, forCv); }
+      return;
+    } finally {
+      cvChoose.disabled = cvSend.disabled = connectBtn.disabled = false;
+    }
+    setCvFile(null);
+    say(changed ? "Sent. Your website is updating, which usually takes a minute or two…" : "Checking your website…");
+    const live = await waitUntilCvLive(file, { stopped: () => run !== cvRun });
+    say(live
+      ? "Live. The CV button on your home page opens this PDF now."
+      : "Sent, but the website hasn't updated yet. Check the CV button again in a few minutes.");
+  }
+  cvSend.addEventListener("click", putCvLive);
 
   overlay.querySelector("#adminShare").addEventListener("click", async () => {
     const post = currentDraftFromForm();
@@ -523,6 +598,7 @@ export function openEditor({ getLocalPosts, saveLocalPosts, seedPosts, rerender 
 
   function close() {
     liveRun++;
+    cvRun++;
     document.body.style.overflow = "";
     overlay.remove();
     document.removeEventListener("keydown", onEsc);
