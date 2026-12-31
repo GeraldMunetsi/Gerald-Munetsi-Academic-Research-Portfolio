@@ -22,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
   <!-- Progress bar -->
@@ -458,33 +459,36 @@
           </div>
         </div>
 
-        <div class="gallery__category reveal">
-          <h3 class="gallery__category-title">Education</h3>
-          <div class="gallery__grid">
-            <figure class="gal">
-              <img loading="lazy" src="images/uz-graduation.jpg" alt="Graduation at the University of Zimbabwe" onerror="this.closest('.gal').classList.add('img-fallback')" />
-              <figcaption>University of Zimbabwe · Graduation</figcaption>
-            </figure>
-            <figure class="gal">
-              <img loading="lazy" src="images/wolfson-gown.jpg" alt="Formal hall at Wolfson College" onerror="this.closest('.gal').classList.add('img-fallback')" />
-              <figcaption>Formal Hall · Wolfson College</figcaption>
-            </figure>
+        <div class="gallery__more" id="galleryMore">
+          <div class="gallery__category reveal">
+            <h3 class="gallery__category-title">Education</h3>
+            <div class="gallery__grid">
+              <figure class="gal">
+                <img loading="lazy" src="images/uz-graduation.jpg" alt="Graduation at the University of Zimbabwe" onerror="this.closest('.gal').classList.add('img-fallback')" />
+                <figcaption>University of Zimbabwe · Graduation</figcaption>
+              </figure>
+              <figure class="gal">
+                <img loading="lazy" src="images/wolfson-gown.jpg" alt="Formal hall at Wolfson College" onerror="this.closest('.gal').classList.add('img-fallback')" />
+                <figcaption>Formal Hall · Wolfson College</figcaption>
+              </figure>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery__category reveal">
-          <h3 class="gallery__category-title">Travel &amp; Portraits</h3>
-          <div class="gallery__grid">
-            <figure class="gal">
-              <img loading="lazy" src="images/oxford-campus.jpg" alt="University of Oxford Old Road Campus" onerror="this.closest('.gal').classList.add('img-fallback')" />
-              <figcaption>University of Oxford · Old Road Campus</figcaption>
-            </figure>
-            <figure class="gal">
-              <img loading="lazy" src="images/kings-cross-selfie.jpg" alt="With a colleague at King's Cross, London" onerror="this.closest('.gal').classList.add('img-fallback')" />
-              <figcaption>King&rsquo;s Cross, London</figcaption>
-            </figure>
+          <div class="gallery__category reveal">
+            <h3 class="gallery__category-title">Travel &amp; Portraits</h3>
+            <div class="gallery__grid">
+              <figure class="gal">
+                <img loading="lazy" src="images/oxford-campus.jpg" alt="University of Oxford Old Road Campus" onerror="this.closest('.gal').classList.add('img-fallback')" />
+                <figcaption>University of Oxford · Old Road Campus</figcaption>
+              </figure>
+              <figure class="gal">
+                <img loading="lazy" src="images/kings-cross-selfie.jpg" alt="With a colleague at King's Cross, London" onerror="this.closest('.gal').classList.add('img-fallback')" />
+                <figcaption>King&rsquo;s Cross, London</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
+        <button class="btn btn--primary gallery__toggle" id="galleryToggle" type="button" aria-expanded="false" aria-controls="galleryMore" hidden>See more</button>
       </div>
     </section>
 
