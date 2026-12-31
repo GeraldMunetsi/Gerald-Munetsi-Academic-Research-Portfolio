@@ -347,7 +347,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
    RESEARCH / PROJECTS
    ============================================================ */
 .research .section__intro { color: #000; }
-.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
+.proj-grid--more { margin-top: 22px; }
+.proj-grid[hidden] { display: none; }
 .proj { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
 .proj:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--indigo) 40%, var(--line)); }
 .proj__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -364,6 +366,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .proj--cta p { opacity: .85; }
 .proj--cta .btn--ghost { color: #fff; border-color: rgba(255,255,255,.4); margin-top: 4px; }
 .proj--cta .btn--ghost:hover { background: rgba(255,255,255,.14); color: #fff; border-color: #fff; }
+/* On a computer, "See more" opens a row of three, then the GitHub card full width with its picture on the left */
+@media (min-width: 961px) {
+  .proj-grid--more { grid-template-columns: repeat(3, 1fr); }
+  .proj--cta { grid-column: 1 / -1; position: relative; padding-left: calc(42% + 32px); }
+  .proj__banner { position: absolute; inset: 0 auto 0 0; width: 42%; height: 100%; margin: 0; border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
+}
 
 /* ============================================================
    GALLERY
@@ -460,7 +468,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
   .hero__portrait-frame { width: min(320px, 72vw); rotate: 0deg; }
   .hero__socials { justify-content: flex-start; }
   .work__two { grid-template-columns: 1fr; }
-  .proj-grid { grid-template-columns: repeat(2, 1fr); }
   .contact__inner { grid-template-columns: 1fr; }
 }
 
