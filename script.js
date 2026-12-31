@@ -99,13 +99,14 @@
   var counters = Array.prototype.slice.call(document.querySelectorAll(".stat__num"));
   function runCounter(el) {
     var target = parseInt(el.getAttribute("data-count") || "0", 10);
-    if (reduceMotion) { el.textContent = String(target); return; }
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduceMotion) { el.textContent = target + suffix; return; }
     var start = null, dur = 1100;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(eased * target));
+      el.textContent = Math.round(eased * target) + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
