@@ -357,8 +357,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .proj p { color: #000; font-size: .93rem; flex: 1; margin: 0 0 16px; }
 .proj__link { font-family: var(--font-head); font-weight: 600; font-size: .9rem; color: #000; transition: gap .2s; }
 .proj__link:hover { color: #000; text-decoration: underline; text-underline-offset: 3px; }
-/* The GitHub card is two columns wide, so the last row has no gap */
-.proj--cta { grid-column: span 2; background: linear-gradient(140deg, var(--indigo), var(--indigo-2)); color: #fff; align-items: flex-start; justify-content: center; }
+.proj--cta { background: linear-gradient(140deg, var(--indigo), var(--indigo-2)); color: #fff; align-items: flex-start; justify-content: center; }
 .proj--cta h3, .proj--cta p { color: #fff; }
 .proj--cta p { opacity: .85; }
 .proj--cta .btn--ghost { color: #fff; border-color: rgba(255,255,255,.4); margin-top: 4px; }
@@ -468,7 +467,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 @media (max-width: 720px) {
   .about__stats { grid-template-columns: 1fr 1fr; }
   .proj-grid { grid-template-columns: 1fr; }
-  .proj--cta { grid-column: auto; }
   .gallery__grid { gap: 14px; }
   .timeline__item { grid-template-columns: 58px 1fr; gap: 32px; }
   .footer__inner { flex-direction: column; text-align: center; }
