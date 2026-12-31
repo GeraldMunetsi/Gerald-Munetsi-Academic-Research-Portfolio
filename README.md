@@ -88,6 +88,8 @@ subpath (`/<repo>/`) or a root user site.
   until that file exists. Replace it from the blog editor (Your CV, then Choose PDF), or
   upload a PDF with exactly that name to `files/` on GitHub. It is public, and so are
   its older versions in the repo's history.
+- **Thesis**: the "Read here" button above the emulation figure works the same way
+  with `files/gerald-munetsi-thesis.pdf` (Your thesis in the blog editor, up to 25 MB).
 - **Visit counter**: `visits.js` sends anonymous visits to GoatCounter. Sign in at
   <https://geraldmunetsi.goatcounter.com> to see the numbers. If the account name is
   different, change `ACCOUNT` at the top of `visits.js`.
