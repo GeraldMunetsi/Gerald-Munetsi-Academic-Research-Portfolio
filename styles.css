@@ -351,7 +351,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .proj { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
 .proj:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--indigo) 40%, var(--line)); }
 .proj__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.proj__lang { font-size: .78rem; font-family: var(--font-head); font-weight: 500; color: var(--muted); }
+.proj__lang { font-size: .78rem; font-family: var(--font-head); font-weight: 500; color: #000; }
 .proj__tag { font-size: .72rem; font-family: var(--font-head); font-weight: 600; color: var(--indigo); background: color-mix(in srgb, var(--indigo) 12%, transparent); padding: 4px 10px; border-radius: 999px; }
 .proj h3 { font-size: 1.16rem; color: var(--ink); margin-bottom: 8px; }
 .proj p { color: #000; font-size: .93rem; flex: 1; margin: 0 0 16px; }
