@@ -133,6 +133,22 @@
     counters.forEach(runCounter);
   }
 
+  /* ---------- Gallery: See more / See less ---------- */
+  var more = document.getElementById("galleryMore");
+  var moreBtn = document.getElementById("galleryToggle");
+  if (more && moreBtn) {
+    more.hidden = true;
+    moreBtn.hidden = false;
+    moreBtn.addEventListener("click", function () {
+      var open = more.hidden;
+      more.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", String(open));
+      moreBtn.textContent = open ? "See less" : "See more";
+      // Closing shortens the page, so keep the button in view
+      if (!open) moreBtn.scrollIntoView({ block: "center", behavior: "auto" });
+    });
+  }
+
   /* ---------- Lightbox for gallery ---------- */
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lightboxImg");

@@ -388,6 +388,11 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .gal figcaption { position: absolute; inset: auto 0 0 0; padding: 34px 16px 12px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: .86rem; background: linear-gradient(to top, rgba(6,9,18,.88), rgba(6,9,18,.6) 55%, transparent); }
 .gal.img-fallback::before { z-index: 1; }
 
+/* The groups behind the "See more" button (script.js hides them; without scripts they all show) */
+.gallery__more[hidden] { display: none; }
+.gallery__more .gallery__category { margin-top: 56px; }
+.gallery__toggle { display: flex; width: fit-content; margin: 44px auto 0; }
+
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(6,9,18,.9); display: none; place-items: center; padding: 24px; backdrop-filter: blur(6px); }
 .lightbox.is-open { display: grid; }
