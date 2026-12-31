@@ -252,11 +252,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 
 /* Timeline */
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 100px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
 .timeline__item { display: grid; grid-template-columns: 84px 1fr; gap: 34px; padding: 8px 0 26px; position: relative; }
 .timeline__year { font-family: var(--font-head); font-weight: 700; font-size: .82rem; color: var(--gold-deep); text-align: right; padding-top: 2px; white-space: nowrap; }
 .timeline__content { position: relative; padding-left: 8px; display: flex; align-items: flex-start; gap: 18px; justify-content: space-between; }
-.timeline__content::before { content: ""; position: absolute; left: -28px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-2); border: 3px solid var(--indigo); box-shadow: 0 0 0 4px var(--bg); }
 .timeline__text { flex: 1; min-width: 0; }
 .timeline__text h4 { font-size: 1.06rem; color: var(--ink); }
 .timeline__text p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
@@ -266,6 +264,15 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 }
 .timeline__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .timeline__thumb.img-fallback::before { font-size: .58rem; letter-spacing: .06em; }
+
+/* Research figure under a paper: beside the year on computers, full width on phones */
+.timeline__figure { grid-column: 2; margin: -14px 0 0; padding-left: 8px; position: relative; min-width: 0; }
+.timeline__figure img { width: 100%; height: auto; border-radius: 12px; }
+.timeline__figure figcaption { margin-top: 10px; font-size: .84rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .timeline__figure { grid-column: 1 / -1; padding-left: 0; }
+  .timeline__figure figcaption { padding: 10px 0 4px; margin: 0; background: var(--bg); }
+}
 
 @media (max-width: 480px) {
   .timeline__thumb { display: none; }
@@ -445,7 +452,6 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
   .proj-grid { grid-template-columns: 1fr; }
   .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
   .gal[data-span="wide"], .gal[data-span="tall"] { grid-column: auto; grid-row: auto; }
-  .timeline::before { left: 70px; }
   .timeline__item { grid-template-columns: 58px 1fr; gap: 32px; }
   .footer__inner { flex-direction: column; text-align: center; }
 }
