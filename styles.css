@@ -340,7 +340,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 
 /* Side by side, every award and affiliation box has the same height, so the rows line up */
 @media (min-width: 961px) {
-  .work__two .card, .work__two .affil li { min-height: 122px; align-content: center; }
+  .work__two .card, .work__two .affil li { min-height: 126px; align-content: center; }
 }
 
 /* ============================================================
