@@ -362,6 +362,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .gallery__category-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .gallery__category-sub { margin: 6px 0 0; font-family: var(--font-head); font-size: .82rem; color: var(--muted); }
 .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 22px; }
+/* Two categories side by side, one picture each; pictures line up even if one heading is taller */
+.gallery__pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 56px; }
+.gallery__pair .gallery__category { display: flex; flex-direction: column; margin-top: 0; }
+.gallery__pair .gallery__grid { grid-template-columns: 1fr; margin-top: auto; padding-top: 22px; }
 .gal { position: relative; aspect-ratio: 3 / 2; margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; background: linear-gradient(135deg, var(--indigo), var(--emerald)); }
 .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .gal:hover img { transform: scale(1.06); }
@@ -445,6 +449,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 @media (max-width: 480px) {
   .nav__name { font-size: 1.02rem; }
   .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__pair { grid-template-columns: 1fr; gap: 56px; }
 }
 
 @media (max-width: 720px) {
