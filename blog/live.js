@@ -10,8 +10,12 @@ const OWNER = "GeraldMunetsi";
 const REPO = "Gerald-Munetsi-Academic-Research-Portfolio";
 const BRANCH = "main";
 const POSTS_PATH = "blog/posts.js";
-const CV_PATH = "files/gerald-munetsi-cv.pdf"; // the CV button in index.html opens this
-const CV_MAX_BYTES = 10 * 1024 * 1024;
+// The PDFs behind the home page's buttons. The paths match the links in index.html.
+// 25 MB is also the most GitHub accepts when a file is uploaded by hand on its website.
+const PDFS = {
+  cv: { path: "files/gerald-munetsi-cv.pdf", maxMb: 10, message: "Update CV" },
+  thesis: { path: "files/gerald-munetsi-thesis.pdf", maxMb: 25, message: "Update thesis" },
+};
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 
 const KEY_STORE = "gm_blog_live_key_v1";
@@ -169,21 +173,24 @@ export async function goLive(published, { title = "", say = () => {} } = {}) {
   return result;
 }
 
-// Throws unless the file can be used as the CV.
-export async function checkCv(file) {
+// Throws unless the file can be used. `kind` is a name in PDFS.
+export async function checkPdf(kind, file) {
   const start = await file.slice(0, 1024).text(); // PDF readers accept the marker anywhere in here
   if (!start.includes("%PDF-")) throw new Error("That file isn't a PDF. In Word, use File, then Save as, and choose PDF.");
-  if (file.size > CV_MAX_BYTES) throw new Error("That PDF is over 10 MB. Save a smaller version and try again.");
+  const { maxMb } = PDFS[kind];
+  const mb = file.size / (1024 * 1024);
+  if (mb > maxMb) throw new Error(`That PDF is ${Math.ceil(mb)} MB, and the most is ${maxMb} MB. Save a smaller version, for example with compressed pictures, and try again.`);
 }
 
-// Puts the PDF on the site in place of the current CV. Returns whether anything changed.
-export async function sendCv(file) {
-  const content = await toBase64(file);
+// Puts the PDF on the site in place of the current one. Returns whether anything changed.
+export async function sendPdf(kind, file) {
+  const { path, message } = PDFS[kind];
+  // Sent once: a retry after someone else's change only repeats the small steps.
+  const { sha } = await github("/git/blobs", { method: "POST", body: { content: await toBase64(file), encoding: "base64" } });
   return withRetry(async () => {
     const head = (await github(`/git/ref/heads/${BRANCH}`)).object.sha;
     const baseTree = (await github(`/git/commits/${head}`)).tree.sha;
-    const { sha } = await github("/git/blobs", { method: "POST", body: { content, encoding: "base64" } });
-    return pushCommit({ head, baseTree, tree: [{ path: CV_PATH, mode: "100644", type: "blob", sha }], message: "Update CV" });
+    return pushCommit({ head, baseTree, tree: [{ path, mode: "100644", type: "blob", sha }], message });
   });
 }
 
@@ -191,17 +198,23 @@ export async function sendCv(file) {
 export function waitUntilLive(text, options) {
   return waitForSite(POSTS_PATH, async (res) => (await res.text()) === text, options);
 }
-export async function waitUntilCvLive(file, options) {
+export async function waitUntilPdfLive(kind, file, options) {
   const sent = new Uint8Array(await file.arrayBuffer());
-  return waitForSite(CV_PATH, async (res) => {
-    const got = new Uint8Array(await res.arrayBuffer());
+  let seen = null; // the version already compared, so a big old PDF isn't downloaded every time
+  return waitForSite(PDFS[kind].path, async (res) => {
+    const version = res.headers.get("ETag") || res.headers.get("Last-Modified");
+    if (version && version === seen) return false;
+    const full = await fetch(res.url, { cache: "no-store" });
+    if (!full.ok) return false;
+    const got = new Uint8Array(await full.arrayBuffer());
+    seen = version;
     return got.length === sent.length && got.every((byte, i) => byte === sent[i]);
-  }, options);
+  }, { ...options, method: "HEAD" });
 }
-async function waitForSite(path, isNew, { tries = 30, everyMs = 10000, stopped = () => false } = {}) {
+async function waitForSite(path, isNew, { tries = 30, everyMs = 10000, stopped = () => false, method = "GET" } = {}) {
   for (let i = 0; i < tries && !stopped(); i++) {
     try {
-      const res = await fetch(new URL(`../${path}`, import.meta.url), { cache: "no-store" });
+      const res = await fetch(new URL(`../${path}`, import.meta.url), { method, cache: "no-store" });
       if (res.ok && (await isNew(res))) return true;
     } catch { /* offline for a moment: try again */ }
     await new Promise((resolve) => setTimeout(resolve, everyMs));

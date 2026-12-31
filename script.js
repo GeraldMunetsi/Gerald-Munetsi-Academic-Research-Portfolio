@@ -11,17 +11,18 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- CV button: hidden until the PDF is on the site ---------- */
-  var cv = document.getElementById("cvButton");
-  if (cv && window.fetch) {
-    fetch(cv.href, { method: "HEAD", cache: "no-store" }).then(function (res) {
+  /* ---------- CV and thesis buttons: hidden until their PDF is on the site ---------- */
+  ["cvButton", "thesisButton"].forEach(function (id) {
+    var button = document.getElementById(id);
+    if (!button || !window.fetch) return;
+    fetch(button.href, { method: "HEAD", cache: "no-store" }).then(function (res) {
       if (!res.ok) return;
       // The date in the address stops browsers from opening an older saved copy.
       var updated = Date.parse(res.headers.get("Last-Modified"));
-      if (updated) cv.href += "?v=" + updated;
-      cv.hidden = false;
+      if (updated) button.href += "?v=" + updated;
+      button.hidden = false;
     }).catch(function () { /* offline: leave it hidden */ });
-  }
+  });
 
   /* ---------- Sticky nav state + scroll progress ---------- */
   var nav = document.getElementById("nav");

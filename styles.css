@@ -258,6 +258,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .timeline__text { flex: 1; min-width: 0; }
 .timeline__text h4 { font-size: 1.06rem; color: var(--ink); }
 .timeline__text p { color: var(--muted); margin: 6px 0 0; font-size: .95rem; }
+.timeline__thesis { margin: 14px 0 8px; }
 .timeline__thumb {
   flex: 0 0 auto; width: 84px; height: 84px; border-radius: 12px; overflow: hidden;
   box-shadow: var(--shadow-sm); background: linear-gradient(135deg, #f4ecdb 0%, #e6d3ad 50%, #cdbfe0 100%);
@@ -597,8 +598,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-insert__link input { min-width: 0; }
 .admin-export-status { flex-basis: 100%; }
 .admin-live { display: flex; flex-direction: column; gap: 10px; }
-.admin-live .admin-share__status, .admin-cv .admin-share__status { margin: 0; }
-.admin-live .admin-share__status:empty, .admin-cv .admin-share__status:empty { display: none; }
+.admin-live .admin-share__status, .admin-pdf .admin-share__status { margin: 0; }
+.admin-live .admin-share__status:empty, .admin-pdf .admin-share__status:empty { display: none; }
 .admin-live__setup {
   display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; font-size: .88rem;
   background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 10px;
@@ -619,8 +620,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-share__status { font-size: .8rem; color: var(--emerald); font-family: var(--font-head); font-weight: 500; }
 .admin-share__status.is-error { color: var(--gold-deep); }
 
-.admin-cv { padding: 18px 26px; border-top: 1px solid var(--line); }
-.admin-cv h3 { font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
+.admin-pdf { padding: 18px 26px; border-top: 1px solid var(--line); }
+.admin-pdf h3 { font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
 
 .admin-panel__foot {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
