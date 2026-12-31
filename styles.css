@@ -94,6 +94,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
   font-size: .95rem; cursor: pointer; border: 1.5px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
   will-change: transform;
 }
+.btn[hidden] { display: none; }
 .btn--sm { --pad: 10px 20px; font-size: .88rem; }
 .btn--primary { background: var(--indigo); color: #fff; box-shadow: var(--shadow-md); }
 .btn--primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: var(--indigo-2); }
@@ -234,6 +235,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .about__prose a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .about__prose a strong { color: var(--indigo); }
 .about__prose a:hover strong { color: var(--gold-deep); }
+.about__prose .about__cv { margin-top: 24px; text-decoration: none; }
 
 .about__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 34px 0 0; }
 .stat { background: #fff; border: 1px solid #d4d4d4; border-radius: var(--radius); padding: 18px; text-align: center; }
@@ -588,8 +590,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-insert__link input { min-width: 0; }
 .admin-export-status { flex-basis: 100%; }
 .admin-live { display: flex; flex-direction: column; gap: 10px; }
-.admin-live .admin-share__status { margin: 0; }
-.admin-live .admin-share__status:empty { display: none; }
+.admin-live .admin-share__status, .admin-cv .admin-share__status { margin: 0; }
+.admin-live .admin-share__status:empty, .admin-cv .admin-share__status:empty { display: none; }
 .admin-live__setup {
   display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; font-size: .88rem;
   background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 10px;
@@ -609,6 +611,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .admin-share__row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .admin-share__status { font-size: .8rem; color: var(--emerald); font-family: var(--font-head); font-weight: 500; }
 .admin-share__status.is-error { color: var(--gold-deep); }
+
+.admin-cv { padding: 18px 26px; border-top: 1px solid var(--line); }
+.admin-cv h3 { font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
 
 .admin-panel__foot {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;

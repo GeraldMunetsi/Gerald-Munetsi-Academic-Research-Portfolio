@@ -10,6 +10,8 @@ const OWNER = "GeraldMunetsi";
 const REPO = "Gerald-Munetsi-Academic-Research-Portfolio";
 const BRANCH = "main";
 const POSTS_PATH = "blog/posts.js";
+const CV_PATH = "files/gerald-munetsi-cv.pdf"; // the CV button in index.html opens this
+const CV_MAX_BYTES = 10 * 1024 * 1024;
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 
 const KEY_STORE = "gm_blog_live_key_v1";
@@ -134,38 +136,73 @@ async function commitOnce(published, title, say) {
     tree.push({ path: UPLOAD_DIR + name, mode: "100644", type: "blob", sha });
   }
   say("Sending your posts…");
-  const newTree = await github("/git/trees", { method: "POST", body: { base_tree: baseTree, tree } });
-  const commit = await github("/git/commits", {
-    method: "POST",
-    body: { message: title ? `Blog: ${title}` : "Update blog posts", tree: newTree.sha, parents: [head] },
-  });
-  // Never forced: GitHub refuses this if the site changed in the meantime.
-  await github(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: commit.sha, force: false } });
+  await pushCommit({ head, baseTree, tree, message: title ? `Blog: ${title}` : "Update blog posts" });
   return { text, changed: true };
 }
 
-// Sends the published posts in one commit. Returns the new posts.js and whether anything changed.
-export async function goLive(published, { title = "", say = () => {} } = {}) {
+// Returns false, without committing, when the site already has exactly these files.
+async function pushCommit({ head, baseTree, tree, message }) {
+  const newTree = await github("/git/trees", { method: "POST", body: { base_tree: baseTree, tree } });
+  if (newTree.sha === baseTree) return false;
+  const commit = await github("/git/commits", { method: "POST", body: { message, tree: newTree.sha, parents: [head] } });
+  // Never forced: GitHub refuses this if the site changed in the meantime.
+  await github(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: commit.sha, force: false } });
+  return true;
+}
+
+// Runs a commit again when someone else changed the site while it was being sent (409/422).
+async function withRetry(commit) {
   for (let attempt = 1; ; attempt++) {
-    try {
-      const result = await commitOnce(published, title, say);
-      const sent = getSent();
-      published.forEach((p) => { sent[p.slug] = JSON.stringify(p); });
-      localStorage.setItem(SENT_STORE, JSON.stringify(sent));
-      return result;
-    } catch (err) {
-      // 409/422: someone else changed the site while this was being sent.
+    try { return await commit(); }
+    catch (err) {
       if (attempt >= 3 || (err.status !== 409 && err.status !== 422)) throw err;
     }
   }
 }
 
+// Sends the published posts in one commit. Returns the new posts.js and whether anything changed.
+export async function goLive(published, { title = "", say = () => {} } = {}) {
+  const result = await withRetry(() => commitOnce(published, title, say));
+  const sent = getSent();
+  published.forEach((p) => { sent[p.slug] = JSON.stringify(p); });
+  localStorage.setItem(SENT_STORE, JSON.stringify(sent));
+  return result;
+}
+
+// Throws unless the file can be used as the CV.
+export async function checkCv(file) {
+  const start = await file.slice(0, 1024).text(); // PDF readers accept the marker anywhere in here
+  if (!start.includes("%PDF-")) throw new Error("That file isn't a PDF. In Word, use File, then Save as, and choose PDF.");
+  if (file.size > CV_MAX_BYTES) throw new Error("That PDF is over 10 MB. Save a smaller version and try again.");
+}
+
+// Puts the PDF on the site in place of the current CV. Returns whether anything changed.
+export async function sendCv(file) {
+  const content = await toBase64(file);
+  return withRetry(async () => {
+    const head = (await github(`/git/ref/heads/${BRANCH}`)).object.sha;
+    const baseTree = (await github(`/git/commits/${head}`)).tree.sha;
+    const { sha } = await github("/git/blobs", { method: "POST", body: { content, encoding: "base64" } });
+    return pushCommit({ head, baseTree, tree: [{ path: CV_PATH, mode: "100644", type: "blob", sha }], message: "Update CV" });
+  });
+}
+
 // GitHub takes a minute or so to rebuild the site. True once visitors get this version.
-export async function waitUntilLive(text, { tries = 30, everyMs = 10000, stopped = () => false } = {}) {
+export function waitUntilLive(text, options) {
+  return waitForSite(POSTS_PATH, async (res) => (await res.text()) === text, options);
+}
+export async function waitUntilCvLive(file, options) {
+  const sent = new Uint8Array(await file.arrayBuffer());
+  return waitForSite(CV_PATH, async (res) => {
+    const got = new Uint8Array(await res.arrayBuffer());
+    return got.length === sent.length && got.every((byte, i) => byte === sent[i]);
+  }, options);
+}
+async function waitForSite(path, isNew, { tries = 30, everyMs = 10000, stopped = () => false } = {}) {
   for (let i = 0; i < tries && !stopped(); i++) {
     try {
-      const res = await fetch(new URL("./posts.js", import.meta.url), { cache: "no-store" });
-      if (res.ok && (await res.text()) === text) return true;
+      const res = await fetch(new URL(`../${path}`, import.meta.url), { cache: "no-store" });
+      if (res.ok && (await isNew(res))) return true;
     } catch { /* offline for a moment: try again */ }
     await new Promise((resolve) => setTimeout(resolve, everyMs));
   }
