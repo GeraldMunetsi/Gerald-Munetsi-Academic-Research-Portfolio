@@ -327,20 +327,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.card__year { font-family: var(--font-head); font-weight: 700; font-size: .78rem; color: #fff; background: var(--indigo); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+.card__year { font-family: var(--font-head); font-weight: 700; font-size: .78rem; color: #fff; background: #000; padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
 .card h4 { font-size: 1rem; color: var(--ink); }
-.card h4 a { color: var(--indigo); text-decoration: underline; text-decoration-color: #000; text-underline-offset: 3px; }
-.card h4 a:hover { color: #000; }
-.card p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.card h4 a, .affil a { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+.card h4 a:hover, .affil a:hover { text-decoration-thickness: 2px; }
+.card p { margin: 4px 0 0; color: #000; font-family: var(--font-hand); font-weight: 700; font-size: 1.4rem; line-height: 1.15; }
 
 /* Affiliations */
 .affil { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .affil li { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; font-family: var(--font-head); font-weight: 600; color: var(--ink); box-shadow: var(--shadow-sm); }
-.affil li span { color: var(--muted); font-weight: 500; }
+.affil li span { color: #000; font-weight: 500; }
 
 /* Side by side, every award and affiliation box has the same height, so the rows line up */
 @media (min-width: 961px) {
-  .work__two .card, .work__two .affil li { min-height: 122px; align-content: center; }
+  .work__two .card, .work__two .affil li { min-height: 126px; align-content: center; }
 }
 
 /* ============================================================
