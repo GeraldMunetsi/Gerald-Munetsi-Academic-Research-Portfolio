@@ -18,7 +18,7 @@
   --indigo-ink: #16204a; /* deepest navy for the contrast band */
 
   --gold: #b78a34;       /* accent — reads as prestige on light */
-  --gold-deep: #9a6f22;  /* darker gold, for fills; writing is black */
+  --gold-deep: #9a6f22;  /* only the blog editor's error message */
   --gold-bright: #d8ab53;/* gradient highlight */
 
   --emerald: #1f6f5c;    /* refined jewel secondary */
@@ -256,7 +256,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .work__block { margin-top: 42px; }
 .work__head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .work__head h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; color: var(--ink); }
-.pill { font-family: var(--font-head); font-size: .78rem; font-weight: 600; color: #fff; background: linear-gradient(120deg, var(--gold), var(--gold-deep)); padding: 6px 14px; border-radius: 999px; }
+.pill { font-family: var(--font-head); font-size: .78rem; font-weight: 600; color: #fff; background: #000; padding: 6px 14px; border-radius: 999px; }
 
 /* Timeline */
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
