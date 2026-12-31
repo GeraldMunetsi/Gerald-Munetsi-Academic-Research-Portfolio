@@ -267,7 +267,8 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 
 /* Research figure under a paper: beside the year on computers, full width on phones */
 .timeline__figure { grid-column: 2; margin: -14px 0 0; padding-left: 8px; position: relative; min-width: 0; }
-.timeline__figure img { width: 100%; height: auto; border-radius: 12px; }
+.timeline__figure .callout { display: block; padding: 0; } /* the drawing is transparent and has its own margins */
+.timeline__figure img { width: 100%; height: auto; }
 .timeline__figure figcaption { margin-top: 10px; font-size: .84rem; color: var(--muted); }
 @media (max-width: 720px) {
   .timeline__figure { grid-column: 1 / -1; padding-left: 0; }
@@ -279,7 +280,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 }
 
 /* Callout */
-.callout { background: linear-gradient(135deg, color-mix(in srgb, var(--indigo) 8%, var(--bg-2)), var(--bg-2)); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
+.callout { background: linear-gradient(135deg, color-mix(in srgb, var(--indigo) 8%, var(--bg-2)), var(--bg-2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow-sm); }
 .callout p { margin: 0; color: var(--ink-2); }
 .callout strong { color: var(--ink); }
 
