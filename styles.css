@@ -243,6 +243,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
 .about__prose a { text-decoration: underline; text-decoration-color: #000; text-underline-offset: 3px; }
 .about__prose a strong { color: var(--indigo); }
 .about__prose a:hover strong { color: #000; }
+.about__list { color: var(--ink-2); margin: 8px 0 0; padding-left: 1.5em; font-size: 1.12rem; line-height: 1.75; }
+.about__list li { margin-top: 4px; padding-left: .25em; }
+.about__list li::marker { color: var(--ink); font-weight: 600; }
 .about__prose .about__cv { margin-top: 24px; text-decoration: none; }
 
 .about__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 34px 0 0; }
