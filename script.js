@@ -184,6 +184,14 @@
       openLightbox(img.getAttribute("src"), cap ? cap.textContent : "");
     });
   });
+  // Pictures under a paper: links to the image, opened in the same lightbox
+  document.querySelectorAll(".paper-pic a").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (!lb || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openLightbox(link.getAttribute("href"), link.parentNode.querySelector("figcaption").textContent);
+    });
+  });
   if (lbClose) lbClose.addEventListener("click", closeLightbox);
   if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });

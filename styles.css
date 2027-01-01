@@ -284,6 +284,16 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; fo
   .timeline__figure figcaption { padding: 10px 0 4px; margin: 0; background: var(--bg); }
 }
 
+/* Three pictures side by side under a paper; stacked on phones. Press one to enlarge it. */
+.paper-pics { grid-column: 2; padding-left: 8px; margin-top: -14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.paper-pic { margin: 0; min-width: 0; }
+.paper-pic a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); cursor: zoom-in; }
+.paper-pic img { display: block; width: 100%; height: auto; }
+.paper-pic figcaption { margin-top: 10px; font-size: .84rem; color: #000; }
+@media (max-width: 720px) {
+  .paper-pics { grid-column: 1 / -1; padding-left: 0; grid-template-columns: 1fr; }
+}
+
 @media (max-width: 480px) {
   .timeline__thumb { display: none; }
 }
